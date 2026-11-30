@@ -4,77 +4,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123751">
 <title>MedLinkQueue | หน้าหลัก</title>
 <meta name="description"
-content="MedLinkQueue ระบบต้นแบบสำหรับการจองคิวและติดตามสถานะบริการทางการแพทย์">
+content="ระบบต้นแบบจองคิวและติดตามสถานะบริการทางการแพทย์">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
+<body>
 
-<body data-page="home">
-
-<div id="site-header"></div>
+<div id="siteHeader"></div>
 
 <main>
-
   <section class="hero">
     <div class="container hero-grid">
 
       <div>
-        <div class="eyebrow">
+        <div class="kicker">
           DIGITAL HEALTH SERVICE PROTOTYPE
         </div>
 
         <h1>
-          ระบบบริหารการจองคิว<br>
-          <span>และติดตามสถานะบริการ</span>
+          ระบบจองคิวและ
+          <span>ติดตามสถานะบริการ</span>
+          ทางการแพทย์
         </h1>
 
         <p>
           MedLinkQueue เป็นระบบต้นแบบ
-          เพื่อศึกษาการจองคิวและจัดการลำดับ
-          การเข้ารับบริการทางการแพทย์
-          ผ่านระบบออนไลน์ที่สะดวกและเป็นระบบ
+          สำหรับการสมัครสมาชิก
+          การจองคิว และการบริหารลำดับคิว
+          ผ่านระบบออนไลน์
+          เพื่อศึกษาการจัดการบริการอย่างเป็นระบบ
         </p>
 
-        <div class="hero-actions">
-
-          <a href="#" data-cloud
-             class="btn btn-primary">
+        <div class="buttons">
+          <a class="btn" href="portal.html">
             เข้าสู่ระบบจองคิวออนไลน์
           </a>
 
-          <a href="services.html"
-             class="btn btn-outline">
-            ดูบริการทั้งหมด
+          <a class="btn btn-outline"
+             href="services.html">
+            รายละเอียดบริการ
           </a>
-
         </div>
       </div>
 
-      <div class="hero-panel">
-
-        <div class="hero-panel-title">
-          ตัวอย่างข้อมูลคิว
+      <div class="preview">
+        <div class="preview-title">
+          ตัวอย่างหน้าจอแสดงคิว
         </div>
 
-        <div class="demo-label">
+        <div style="color:#6b8190;margin-top:15px">
           หมายเลขคิวตัวอย่าง
         </div>
 
-        <div class="demo-queue">012</div>
+        <div class="preview-number">012</div>
 
-        <div class="demo-status">
+        <span class="preview-status">
           รอเรียกคิว
-        </div>
+        </span>
 
-        <div class="hero-panel-bottom">
+        <div class="preview-foot">
           แผนก: ตรวจโรคทั่วไป<br>
-          ข้อมูลนี้เป็นเพียงตัวอย่าง
-          ไม่ใช่สถานะคิวจริง
+          หมายเหตุ: ข้อมูลตัวอย่าง ไม่ใช่คิวปัจจุบัน
         </div>
-
       </div>
 
     </div>
@@ -82,71 +75,63 @@ content="MedLinkQueue ระบบต้นแบบสำหรับการ�
 
   <section class="section">
     <div class="container">
+      <h2>บริการหลักของระบบ</h2>
 
-      <div class="section-heading">
-        <h2>บริการหลักของระบบ</h2>
-        <p>
-          เลือกบริการที่ต้องการได้จากเมนู
-          โดยแต่ละหัวข้อมีหน้าแยกต่างหาก
-        </p>
-      </div>
+      <p class="section-intro">
+        เลือกหัวข้อเพื่อเปิดไปยังหน้าใหม่
+      </p>
 
       <div class="grid">
-
         <article class="card">
-          <div class="card-icon">01</div>
-          <h3>บริการออนไลน์</h3>
+          <div class="card-number">01</div>
+          <h3>จองคิวออนไลน์</h3>
           <p>
-            สมัครสมาชิก จองคิว
-            และตรวจสอบรายการจอง
+            สมัครบัญชีผู้ทดลองและ
+            บันทึกการจองคิวออนไลน์
           </p>
-          <a href="services.html" class="card-link">
-            รายละเอียดบริการ →
+          <a class="btn" href="portal.html">
+            เข้าสู่บริการ
           </a>
         </article>
 
         <article class="card">
-          <div class="card-icon">02</div>
+          <div class="card-number">02</div>
           <h3>แผนกบริการ</h3>
           <p>
-            ดูรายชื่อแผนกที่เปิดให้
-            ทดสอบระบบจองคิว
+            ดูรายการแผนกที่รองรับ
+            ในระบบทดลอง
           </p>
-          <a href="departments.html" class="card-link">
-            ดูแผนกทั้งหมด →
+          <a class="btn" href="departments.html">
+            ดูแผนก
           </a>
         </article>
 
         <article class="card">
-          <div class="card-icon">03</div>
-          <h3>ขั้นตอนการใช้งาน</h3>
+          <div class="card-number">03</div>
+          <h3>คู่มือการใช้งาน</h3>
           <p>
             ศึกษาวิธีสมัครสมาชิก
-            และการจองคิวออนไลน์
+            และจองคิว
           </p>
-          <a href="howto.html" class="card-link">
-            ดูคู่มือการใช้งาน →
+          <a class="btn" href="howto.html">
+            ดูคู่มือ
           </a>
         </article>
-
       </div>
 
-      <div class="callout">
+      <div class="notice">
         <strong>ประกาศเกี่ยวกับโครงการ</strong>
         <p>
-          เว็บไซต์นี้เป็นระบบต้นแบบเพื่อการศึกษา
-          ไม่ใช่เว็บไซต์ทางการหรือช่องทางจองคิวจริง
-          ของโรงพยาบาลบ้านบึง
-          กรุณาใช้ข้อมูลสมมติในการทดลอง
+          เว็บไซต์นี้เป็นต้นแบบเพื่อการศึกษา
+          ไม่ใช่ช่องทางจองคิวจริงของโรงพยาบาลบ้านบึง
+          กรุณาใช้เฉพาะข้อมูลสมมติ
         </p>
       </div>
-
     </div>
   </section>
-
 </main>
 
-<div id="site-footer"></div>
+<div id="siteFooter"></div>
 
 </body>
 </html>
