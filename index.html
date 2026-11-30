@@ -4,24 +4,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#087eb9">
+<meta name="theme-color" content="#10395b">
 
-<title>MedLinkQueue | ระบบจองคิวโรงพยาบาล</title>
+<title>MedLinkQueue | ระบบบริหารการนัดหมายและคิวบริการ</title>
 
 <meta name="description"
-content="MedLinkQueue ระบบจองคิวโรงพยาบาลต้นแบบ สมัครสมาชิก จองคิว และตรวจสอบสถานะออนไลน์">
+content="MedLinkQueue ระบบต้นแบบบริหารการจองคิวและติดตามสถานะการเข้ารับบริการทางการแพทย์ สำหรับโครงงานเพื่อการศึกษา">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --blue:#087eb9;
-  --dark:#075f8d;
-  --cyan:#25b6d2;
-  --bg:#f2f8fc;
-  --text:#19394f;
-  --muted:#6d8596;
-  --border:#dbe9f1;
-  --white:#fff;
-  --green:#15976a;
+  --navy:#10395b;
+  --navy-dark:#092940;
+  --blue:#176b95;
+  --teal:#138b92;
+  --teal-light:#e8f6f5;
+  --background:#f5f8fb;
+  --white:#ffffff;
+  --text:#223c50;
+  --muted:#647b8d;
+  --border:#dce6ee;
+  --shadow:0 8px 30px rgba(18,49,76,.06);
 }
 
 * {
@@ -34,16 +40,15 @@ html {
 
 body {
   margin:0;
-  background:var(--bg);
+  background:var(--background);
   color:var(--text);
-  font-family:system-ui,-apple-system,
-    "Noto Sans Thai",sans-serif;
-  line-height:1.7;
+  font-family:"Sarabun",sans-serif;
+  line-height:1.8;
 }
 
 a {
-  text-decoration:none;
   color:inherit;
+  text-decoration:none;
 }
 
 button {
@@ -51,381 +56,845 @@ button {
   cursor:pointer;
 }
 
+button:focus-visible,
+a:focus-visible {
+  outline:3px solid #69bcc2;
+  outline-offset:3px;
+}
+
 .container {
-  max-width:1150px;
-  margin:auto;
-  padding:0 18px;
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 24px;
+}
+
+/* TOP BAR */
+
+.topbar {
+  background:var(--navy-dark);
+  color:#dce9f1;
+  font-size:13px;
+}
+
+.topbar-inner {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding-top:9px;
+  padding-bottom:9px;
+  flex-wrap:wrap;
+}
+
+.topbar-label {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.topbar-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#68c4ca;
+}
+
+.topbar-note {
+  color:#b5ccdc;
 }
 
 /* HEADER */
 
 header {
-  background:linear-gradient(
-    110deg,
-    #087db7,
-    #2bbad2
-  );
-  color:white;
-  box-shadow:0 3px 15px #00000012;
+  background:white;
+  border-bottom:1px solid var(--border);
   position:sticky;
   top:0;
   z-index:100;
+  box-shadow:0 3px 15px #183d5608;
 }
 
 .header-inner {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  flex-wrap:wrap;
-  gap:14px;
-  padding-top:15px;
-  padding-bottom:15px;
+  gap:20px;
+  min-height:92px;
 }
 
-.logo {
+.brand {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.brand-symbol {
+  width:53px;
+  height:53px;
+  border-radius:14px;
+  background:linear-gradient(140deg,var(--navy),var(--teal));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  flex-shrink:0;
+  box-shadow:0 5px 13px #146f891c;
+}
+
+.brand-symbol svg {
+  width:31px;
+  height:31px;
+}
+
+.brand-name {
   font-size:25px;
   font-weight:800;
-  line-height:1.3;
+  letter-spacing:.1px;
+  line-height:1.2;
+  color:var(--navy);
 }
 
-.logo small {
-  display:block;
+.brand-subtitle {
   font-size:12px;
-  font-weight:400;
+  color:var(--muted);
+  margin-top:5px;
 }
 
 nav {
   display:flex;
   align-items:center;
-  flex-wrap:wrap;
-  gap:8px;
+  gap:27px;
 }
 
 nav a {
-  padding:9px 13px;
-  border-radius:10px;
-  font-size:14px;
+  font-size:15px;
   font-weight:600;
+  color:#425a6b;
+  transition:.2s;
 }
 
 nav a:hover {
-  background:#ffffff25;
+  color:var(--teal);
 }
 
-nav .login-link {
-  background:#ffffff;
-  color:var(--dark);
+nav .nav-login {
+  background:var(--navy);
+  color:white;
+  padding:11px 19px;
+  border-radius:9px;
 }
 
-nav .login-link:hover {
-  background:#eaf8ff;
+nav .nav-login:hover {
+  background:var(--teal);
+  color:white;
+}
+
+.menu-toggle {
+  display:none;
+  border:1px solid var(--border);
+  background:white;
+  color:var(--navy);
+  border-radius:9px;
+  padding:8px 13px;
+  font-size:22px;
+  line-height:1.2;
 }
 
 /* BUTTONS */
 
 .btn {
   display:inline-flex;
-  justify-content:center;
   align-items:center;
-  gap:8px;
-  border:0;
-  border-radius:12px;
-  padding:13px 22px;
+  justify-content:center;
+  gap:10px;
+  padding:14px 25px;
+  border-radius:9px;
   font-weight:700;
-  text-align:center;
-  background:var(--blue);
-  color:white;
+  font-size:15px;
   transition:.2s;
+  text-align:center;
+  border:1px solid transparent;
 }
 
-.btn:hover {
-  background:var(--dark);
-  transform:translateY(-2px);
+.btn-primary {
+  color:white;
+  background:var(--navy);
 }
 
-.btn.white {
+.btn-primary:hover {
+  background:var(--teal);
+}
+
+.btn-outline {
+  color:var(--navy);
   background:white;
-  color:var(--dark);
+  border-color:#b5cbd9;
 }
 
-.btn.white:hover {
-  background:#eaf8ff;
+.btn-outline:hover {
+  background:#edf6fa;
 }
 
-.btn.outline {
-  background:transparent;
-  color:var(--blue);
-  border:2px solid var(--blue);
+.btn-white {
+  color:var(--navy);
+  background:white;
 }
 
-.btn.outline:hover {
-  background:#e7f5fc;
+.btn-white:hover {
+  background:#e8f4f6;
 }
 
-.btn.small {
-  padding:10px 16px;
-  font-size:14px;
+.btn-light {
+  color:var(--navy);
+  background:#e7f1f6;
 }
 
 /* HERO */
 
 .hero {
-  margin-top:23px;
   background:linear-gradient(
-    115deg,
-    #dbf4ff,
-    #ffffff
+    112deg,
+    #ecf5f9 0%,
+    #ffffff 58%,
+    #e6f3f2 100%
   );
-  border-radius:23px;
-  padding:45px 38px;
-  display:grid;
-  grid-template-columns:1.45fr 1fr;
-  gap:25px;
-  align-items:center;
+  border-bottom:1px solid #dce9ed;
+  position:relative;
   overflow:hidden;
 }
 
-.hero h1 {
-  font-size:clamp(27px,4vw,43px);
-  line-height:1.35;
-  margin:0 0 15px;
-  color:var(--dark);
+.hero::before {
+  content:"";
+  position:absolute;
+  right:-120px;
+  top:-150px;
+  width:500px;
+  height:500px;
+  border:75px solid #b5e4e42e;
+  border-radius:50%;
+  pointer-events:none;
 }
 
-.hero p {
-  font-size:16px;
-  color:#567589;
-  max-width:570px;
-}
-
-.hero-buttons {
-  display:flex;
-  gap:11px;
-  flex-wrap:wrap;
-  margin-top:23px;
-}
-
-.hero-graphic {
-  display:flex;
-  flex-direction:column;
+.hero-inner {
+  min-height:480px;
+  padding-top:67px;
+  padding-bottom:67px;
+  display:grid;
+  grid-template-columns:1.2fr .85fr;
   align-items:center;
-  justify-content:center;
-  min-height:240px;
+  gap:55px;
+  position:relative;
 }
 
-.hospital-emoji {
-  font-size:125px;
-  line-height:1.3;
-}
-
-.hero-label {
-  background:white;
-  border-radius:30px;
-  padding:9px 16px;
-  color:var(--blue);
+.eyebrow {
+  display:inline-block;
+  background:#e1f3f3;
+  border:1px solid #c6e7e7;
+  color:#126a75;
+  border-radius:6px;
+  padding:6px 13px;
+  font-size:13px;
   font-weight:700;
-  box-shadow:0 4px 20px #164c6514;
+  margin-bottom:20px;
 }
 
-/* SECTIONS */
+.hero h1 {
+  color:var(--navy);
+  font-size:clamp(32px,4vw,48px);
+  line-height:1.35;
+  margin:0 0 18px;
+  font-weight:800;
+}
+
+.hero h1 span {
+  color:var(--teal);
+}
+
+.hero-description {
+  color:#526b7b;
+  font-size:17px;
+  max-width:600px;
+  margin:0 0 26px;
+}
+
+.hero-actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.hero-footnote {
+  margin-top:20px;
+  font-size:13px;
+  color:#6f8998;
+}
+
+/* QUEUE PREVIEW */
+
+.preview {
+  background:white;
+  border:1px solid #dce8ef;
+  border-radius:18px;
+  box-shadow:0 25px 65px #173e5f15;
+  overflow:hidden;
+  max-width:425px;
+  width:100%;
+  justify-self:end;
+}
+
+.preview-head {
+  background:var(--navy);
+  color:white;
+  padding:19px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.preview-head strong {
+  font-size:17px;
+}
+
+.preview-head small {
+  display:block;
+  font-size:12px;
+  color:#bcd3df;
+  margin-top:3px;
+}
+
+.preview-body {
+  padding:27px 24px;
+}
+
+.preview-label {
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+}
+
+.queue-number {
+  color:var(--navy);
+  font-size:57px;
+  font-weight:800;
+  line-height:1.3;
+  letter-spacing:2px;
+  margin:7px 0;
+}
+
+.queue-status {
+  display:inline-block;
+  padding:6px 15px;
+  background:#e6f6f0;
+  color:#187454;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.preview-divider {
+  border:0;
+  border-top:1px solid var(--border);
+  margin:24px 0;
+}
+
+.preview-row {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+  font-size:14px;
+}
+
+.preview-row span:first-child {
+  color:var(--muted);
+}
+
+.preview-row strong {
+  text-align:right;
+  color:var(--navy);
+}
+
+.preview-note {
+  background:#f0f6f9;
+  padding:11px;
+  font-size:12px;
+  color:var(--muted);
+  text-align:center;
+}
+
+/* SECTION */
 
 section {
-  scroll-margin-top:105px;
+  scroll-margin-top:120px;
+}
+
+.section {
+  padding:65px 0;
+}
+
+.section-white {
+  background:white;
 }
 
 .section-heading {
   text-align:center;
-  margin:38px 0 23px;
+  max-width:750px;
+  margin:0 auto 37px;
+}
+
+.section-tag {
+  text-transform:uppercase;
+  letter-spacing:1.3px;
+  font-size:12px;
+  color:var(--teal);
+  font-weight:800;
 }
 
 .section-heading h2 {
-  font-size:27px;
-  color:var(--dark);
-  margin:0;
+  margin:8px 0 12px;
+  color:var(--navy);
+  font-size:30px;
+  line-height:1.4;
 }
 
 .section-heading p {
   color:var(--muted);
-  margin:7px 0 0;
+  margin:0;
+  font-size:15px;
 }
 
+/* CARDS */
+
 .grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+}
+
+.card {
+  background:white;
+  border:1px solid #e1eaf0;
+  border-radius:14px;
+  padding:29px;
+  box-shadow:var(--shadow);
+}
+
+.card-icon {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:54px;
+  height:54px;
+  border-radius:12px;
+  background:#e9f3f7;
+  color:var(--navy);
+  margin-bottom:20px;
+}
+
+.card-icon svg {
+  width:26px;
+  height:26px;
+}
+
+.card h3 {
+  color:var(--navy);
+  font-size:19px;
+  margin:0 0 10px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:14px;
+  margin:0;
+}
+
+.card-link {
+  display:inline-block;
+  font-weight:700;
+  color:var(--teal);
+  margin-top:19px;
+  font-size:14px;
+}
+
+.card-link:hover {
+  text-decoration:underline;
+}
+
+/* DEPARTMENTS */
+
+.department-grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:17px;
 }
 
-.card {
-  background:white;
-  border-radius:17px;
-  padding:25px;
-  box-shadow:0 5px 20px #1447630d;
-  border:1px solid #eaf2f7;
-}
-
-.card h3 {
-  color:var(--dark);
-  margin:10px 0;
-  font-size:19px;
-}
-
-.card p {
-  color:var(--muted);
-}
-
-.icon {
-  font-size:42px;
-}
-
-.service-card {
-  transition:.2s;
-}
-
-.service-card:hover {
-  transform:translateY(-4px);
-}
-
-.service-card .btn {
-  margin-top:10px;
-}
-
-.department-item {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:20px;
+.department {
   display:flex;
   align-items:center;
-  gap:13px;
-  font-weight:600;
+  gap:16px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:23px;
 }
 
-.department-item span {
-  font-size:28px;
-}
-
-/* HOW IT WORKS */
-
-.step-number {
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  background:#e1f4fb;
-  color:var(--dark);
+.department-mark {
+  width:44px;
+  height:44px;
+  flex-shrink:0;
   display:flex;
   align-items:center;
   justify-content:center;
+  border-radius:11px;
+  background:#e7f3f4;
+  color:var(--teal);
+  font-size:18px;
   font-weight:800;
-  font-size:20px;
 }
 
-/* ONLINE BANNER */
+.department strong {
+  display:block;
+  color:var(--navy);
+  font-size:16px;
+}
 
-.online-banner {
-  background:linear-gradient(
-    115deg,
-    #087eb9,
-    #27b7d1
-  );
+.department small {
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* PROCESS */
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:28px;
+}
+
+.step {
+  border-top:3px solid var(--teal);
+  padding-top:24px;
+}
+
+.step-number {
+  display:inline-block;
+  color:#8aabb9;
+  font-size:40px;
+  font-weight:800;
+  line-height:1;
+  margin-bottom:13px;
+}
+
+.step h3 {
+  color:var(--navy);
+  font-size:19px;
+  margin:0 0 11px;
+}
+
+.step p {
+  color:var(--muted);
+  margin:0;
+  font-size:14px;
+}
+
+/* STAFF */
+
+.staff-section {
+  background:var(--navy);
   color:white;
-  padding:34px;
-  border-radius:20px;
-  margin:42px 0 26px;
+  padding:60px 0;
 }
 
-.online-banner h2 {
-  margin:0 0 10px;
-  color:white;
+.staff-layout {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
 }
 
-.online-banner p {
-  opacity:.95;
+.staff-text {
+  max-width:670px;
 }
 
-.online-banner .btn {
-  margin-top:10px;
+.staff-text small {
+  color:#8bcbd0;
+  font-weight:700;
+  letter-spacing:1px;
 }
 
-.notice {
-  background:#fff1d4;
-  color:#775717;
-  padding:15px 18px;
-  border-radius:12px;
-  margin:24px 0;
+.staff-text h2 {
+  font-size:29px;
+  margin:8px 0 12px;
+}
+
+.staff-text p {
+  color:#c8dbe5;
+  font-size:15px;
+  margin:0;
+}
+
+/* INFO */
+
+.info-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+
+.info-panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:27px;
+}
+
+.info-panel h3 {
+  color:var(--navy);
+  margin:0 0 12px;
+  font-size:19px;
+}
+
+.info-panel p {
+  color:var(--muted);
+  font-size:14px;
+  margin:0;
+}
+
+.info-panel ul {
+  color:#526b7b;
+  padding-left:22px;
+  margin:12px 0 0;
+  font-size:14px;
+}
+
+.info-panel li {
+  margin:7px 0;
+}
+
+/* NOTICE */
+
+.project-notice {
+  border-left:4px solid var(--teal);
+  background:#eef6f7;
+  padding:20px 23px;
+  border-radius:0 10px 10px 0;
+  margin-top:30px;
+}
+
+.project-notice strong {
+  color:var(--navy);
+}
+
+.project-notice p {
+  color:#587383;
+  margin:7px 0 0;
   font-size:14px;
 }
 
 /* FOOTER */
 
 footer {
-  background:#e5f2f9;
-  color:#6c8798;
-  text-align:center;
-  padding:29px 15px;
-  margin-top:30px;
+  background:var(--navy-dark);
+  color:#d1e0e9;
+  padding:50px 0 24px;
 }
 
-footer strong {
-  color:var(--dark);
+.footer-grid {
+  display:grid;
+  grid-template-columns:1.3fr 1fr 1fr;
+  gap:45px;
+  padding-bottom:33px;
 }
 
-/* MOBILE */
+.footer-title {
+  font-size:22px;
+  font-weight:800;
+  color:white;
+}
 
-@media(max-width:850px) {
-  .hero {
-    grid-template-columns:1fr;
-    padding:30px;
+.footer-sub {
+  font-size:13px;
+  color:#a8c0cf;
+  margin-top:11px;
+  max-width:330px;
+}
+
+footer h4 {
+  color:white;
+  font-size:15px;
+  margin:0 0 15px;
+}
+
+footer a {
+  display:block;
+  font-size:13px;
+  margin:9px 0;
+  color:#c3d6e1;
+}
+
+footer a:hover {
+  color:white;
+}
+
+.footer-bottom {
+  border-top:1px solid #ffffff24;
+  padding-top:21px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:#a3bdcb;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:980px) {
+  nav {
+    gap:15px;
   }
 
-  .hero-graphic {
-    display:none;
+  .hero-inner {
+    gap:25px;
   }
 
-  .grid {
+  .preview {
+    max-width:360px;
+  }
+
+  .grid,.department-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 }
 
-@media(max-width:600px) {
-  .logo {
-    font-size:22px;
+@media(max-width:760px) {
+  .container {
+    padding:0 17px;
+  }
+
+  .header-inner {
+    min-height:76px;
+  }
+
+  .menu-toggle {
+    display:block;
+  }
+
+  nav {
+    display:none;
+    width:100%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding-bottom:16px;
+  }
+
+  nav.open {
+    display:flex;
   }
 
   nav a {
-    font-size:12px;
-    padding:8px 10px;
+    padding:12px;
+    border-bottom:1px solid var(--border);
   }
 
-  .hero {
-    padding:25px 21px;
+  nav .nav-login {
+    margin-top:12px;
+    text-align:center;
+  }
+
+  .hero-inner {
+    grid-template-columns:1fr;
+    min-height:auto;
+    padding-top:43px;
+    padding-bottom:43px;
   }
 
   .hero h1 {
-    font-size:27px;
+    font-size:33px;
   }
 
-  .grid {
+  .preview {
+    justify-self:center;
+    max-width:440px;
+  }
+
+  .section {
+    padding:48px 0;
+  }
+
+  .steps {
+    gap:20px;
+  }
+
+  .staff-layout {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .footer-grid {
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+  }
+}
+
+@media(max-width:560px) {
+  .brand-name {
+    font-size:22px;
+  }
+
+  .brand-subtitle {
+    font-size:10px;
+  }
+
+  .brand-symbol {
+    width:44px;
+    height:44px;
+  }
+
+  .hero h1 {
+    font-size:29px;
+  }
+
+  .hero-description {
+    font-size:15px;
+  }
+
+  .hero-actions {
+    flex-direction:column;
+  }
+
+  .hero-actions .btn {
+    width:100%;
+  }
+
+  .grid,
+  .department-grid,
+  .steps,
+  .info-grid,
+  .footer-grid {
     grid-template-columns:1fr;
   }
 
   .card {
-    padding:20px;
+    padding:23px;
   }
 
   .section-heading h2 {
-    font-size:23px;
+    font-size:25px;
   }
 
-  .hero-buttons {
+  .staff-text h2 {
+    font-size:25px;
+  }
+
+  .topbar-note {
+    display:none;
+  }
+
+  .footer-bottom {
     flex-direction:column;
-  }
-
-  .hero-buttons .btn {
-    width:100%;
-  }
-
-  .online-banner {
-    padding:24px;
   }
 }
 </style>
@@ -433,41 +902,63 @@ footer strong {
 
 <body>
 
-<!-- ======================== -->
-<!-- HEADER -->
-<!-- ======================== -->
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-label">
+      <span class="topbar-dot"></span>
+      ระบบต้นแบบเพื่อการศึกษา
+    </div>
 
+    <div class="topbar-note">
+      MEDLINKQUEUE | DIGITAL HEALTH SERVICE PROTOTYPE
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
 <header>
   <div class="container header-inner">
 
-    <a class="logo" href="#home">
-      💙 MedLinkQueue
-      <small>
-        ระบบจองคิวโรงพยาบาลบ้านบึง
-      </small>
+    <a href="#home" class="brand" aria-label="MedLinkQueue หน้าหลัก">
+
+      <div class="brand-symbol">
+        <svg viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true">
+          <path d="M12 3v18M3 12h18"/>
+        </svg>
+      </div>
+
+      <div>
+        <div class="brand-name">MedLinkQueue</div>
+        <div class="brand-subtitle">
+          ระบบต้นแบบบริหารคิวบริการทางการแพทย์
+        </div>
+      </div>
+
     </a>
 
-    <nav>
-      <a href="#home">
-        หน้าหลัก
-      </a>
+    <button class="menu-toggle"
+      id="menuToggle"
+      aria-label="เปิดเมนู"
+      aria-expanded="false"
+      aria-controls="mainNav">
+      ☰
+    </button>
 
-      <a href="#services">
-        บริการ
-      </a>
-
-      <a href="#departments">
-        แผนก
-      </a>
-
-      <a href="#howto">
-        วิธีใช้งาน
-      </a>
-
-      <a
-        id="navLogin"
-        href="#"
-        class="login-link cloud-link">
+    <nav id="mainNav" aria-label="เมนูหลัก">
+      <a href="#home">หน้าหลัก</a>
+      <a href="#services">บริการออนไลน์</a>
+      <a href="#departments">แผนกบริการ</a>
+      <a href="#procedure">ขั้นตอนใช้งาน</a>
+      <a href="#information">ข้อมูลโครงการ</a>
+      <a href="#"
+        class="nav-login cloud-link">
         เข้าสู่ระบบ
       </a>
     </nav>
@@ -475,414 +966,568 @@ footer strong {
   </div>
 </header>
 
-<main class="container">
+<main>
 
-<!-- ======================== -->
-<!-- HOME -->
-<!-- ======================== -->
-
-<section id="home">
-
-  <div class="hero">
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-inner">
 
     <div>
 
+      <div class="eyebrow">
+        DIGITAL QUEUE MANAGEMENT PROTOTYPE
+      </div>
+
       <h1>
-        🏥 จองคิวโรงพยาบาล
-        ออนไลน์ได้ง่ายกว่าเดิม
+        ระบบจองคิวและติดตามสถานะ<br>
+        <span>บริการทางการแพทย์</span>
       </h1>
 
-      <p>
-        ยินดีต้อนรับสู่ MedLinkQueue
-        ระบบจองคิวออนไลน์ต้นแบบ
-        ที่ช่วยให้ผู้ทดลองสมัครสมาชิก
-        จองคิว และตรวจสอบสถานะ
-        ได้สะดวกจากทุกอุปกรณ์
+      <p class="hero-description">
+        MedLinkQueue เป็นแพลตฟอร์มต้นแบบ
+        สำหรับบริหารจัดการการนัดหมายและลำดับคิว
+        เพื่อส่งเสริมความสะดวกในการเข้าถึงบริการ
+        และสนับสนุนกระบวนการจัดการคิวอย่างเป็นระบบ
       </p>
 
-      <div class="hero-buttons">
+      <div class="hero-actions">
 
-        <a
-          href="#"
-          class="btn cloud-link">
-          📅 เริ่มจองคิวออนไลน์
+        <a href="#"
+          class="btn btn-primary cloud-link">
+          เข้าสู่ระบบบริการออนไลน์
+          <span aria-hidden="true">→</span>
         </a>
 
-        <a
-          href="#services"
-          class="btn outline">
-          ดูบริการทั้งหมด
+        <a href="#procedure"
+          class="btn btn-outline">
+          ศึกษาขั้นตอนการใช้งาน
         </a>
 
+      </div>
+
+      <div class="hero-footnote">
+        การดำเนินงานอยู่ในระยะสาธิต
+        ไม่ใช่ระบบนัดหมายของสถานพยาบาลจริง
       </div>
 
     </div>
 
-    <div class="hero-graphic">
-      <div class="hospital-emoji">🏥</div>
-      <div class="hero-label">
-        ☁️ Online Queue System
+    <!-- SAMPLE QUEUE PREVIEW -->
+
+    <div class="preview">
+
+      <div class="preview-head">
+
+        <div>
+          <strong>Queue Information</strong>
+          <small>ตัวอย่างข้อมูลสถานะคิว</small>
+        </div>
+
+        <span>MLQ</span>
+
       </div>
+
+      <div class="preview-body">
+
+        <div class="preview-label">
+          หมายเลขคิวตัวอย่าง
+        </div>
+
+        <div class="queue-number">
+          012
+        </div>
+
+        <span class="queue-status">
+          รอเรียกคิว
+        </span>
+
+        <hr class="preview-divider">
+
+        <div class="preview-row">
+          <span>หน่วยบริการ</span>
+          <strong>ตรวจโรคทั่วไป</strong>
+        </div>
+
+        <div class="preview-row">
+          <span>ประเภทบริการ</span>
+          <strong>ผู้ป่วยนอก (ตัวอย่าง)</strong>
+        </div>
+
+        <div class="preview-row">
+          <span>สถานะระบบ</span>
+          <strong>โหมดสาธิต</strong>
+        </div>
+
+      </div>
+
+      <div class="preview-note">
+        ภาพตัวอย่างหน้าจอ ไม่ใช่ข้อมูลคิวจริง
+      </div>
+
     </div>
 
   </div>
-
 </section>
 
-<!-- ======================== -->
 <!-- SERVICES -->
-<!-- ======================== -->
+<section class="section section-white" id="services">
+  <div class="container">
 
-<section id="services">
-
-  <div class="section-heading">
-    <h2>บริการของเรา</h2>
-    <p>
-      เลือกใช้บริการระบบจองคิวออนไลน์
-    </p>
-  </div>
-
-  <div class="grid">
-
-    <div class="card service-card">
-
-      <div class="icon">📝</div>
-
-      <h3>สมัครสมาชิก</h3>
-
+    <div class="section-heading">
+      <div class="section-tag">ONLINE SERVICES</div>
+      <h2>ระบบบริการออนไลน์</h2>
       <p>
-        สร้างบัญชีด้วย Username
-        และ Password ที่ตั้งเอง
-        ไม่ต้องใช้อีเมล
+        รองรับการดำเนินการในส่วนของผู้รับบริการ
+        และบุคลากรผู้ปฏิบัติงาน ผ่านระบบต้นแบบเดียวกัน
       </p>
-
-      <a
-        href="#"
-        class="btn small cloud-link">
-        สมัครสมาชิก
-      </a>
-
     </div>
 
-    <div class="card service-card">
+    <div class="grid">
 
-      <div class="icon">📅</div>
+      <article class="card">
 
-      <h3>จองคิวออนไลน์</h3>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M7 3v4M17 3v4M3 10h18"/>
+            <path d="M9 15h6M12 12v6"/>
+          </svg>
+        </div>
 
-      <p>
-        เลือกแผนกและวันที่ต้องการ
-        จองคิวผ่านระบบออนไลน์
-      </p>
+        <h3>ระบบจองคิวรับบริการ</h3>
 
-      <a
-        href="#"
-        class="btn small cloud-link">
-        จองคิว
-      </a>
+        <p>
+          ผู้ทดลองสามารถเลือกแผนก
+          และวันที่ต้องการรับบริการ
+          พร้อมรับหมายเลขคิวผ่านระบบออนไลน์
+        </p>
 
-    </div>
+        <a href="#" class="card-link cloud-link">
+          เข้าสู่ระบบจองคิว →
+        </a>
 
-    <div class="card service-card">
+      </article>
 
-      <div class="icon">🔎</div>
+      <article class="card">
 
-      <h3>ตรวจสอบสถานะ</h3>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m16 16 5 5M8 11l2 2 4-4"/>
+          </svg>
+        </div>
 
-      <p>
-        ดูเลขคิว วันที่ แผนก
-        และสถานะคิวจากอุปกรณ์ต่าง ๆ
-      </p>
+        <h3>ตรวจสอบสถานะคิว</h3>
 
-      <a
-        href="#"
-        class="btn small cloud-link">
-        ตรวจสอบคิว
-      </a>
+        <p>
+          ตรวจสอบหมายเลขคิว แผนก
+          วันที่เข้ารับบริการ และสถานะ
+          ผ่านระบบแสดงผลออนไลน์
+        </p>
 
-    </div>
+        <a href="#" class="card-link cloud-link">
+          ตรวจสอบรายการคิว →
+        </a>
 
-    <div class="card service-card">
+      </article>
 
-      <div class="icon">🩺</div>
+      <article class="card">
 
-      <h3>ระบบสำหรับแพทย์</h3>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <circle cx="12" cy="7" r="4"/>
+            <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+            <path d="M18 5h4M20 3v4"/>
+          </svg>
+        </div>
 
-      <p>
-        แพทย์เข้าสู่ระบบเพื่อเรียกคิว
-        เริ่มตรวจ และเปลี่ยนสถานะ
-      </p>
+        <h3>ลงทะเบียนผู้ใช้งาน</h3>
 
-      <a
-        href="#"
-        class="btn small cloud-link">
-        เข้าสู่ระบบแพทย์
-      </a>
+        <p>
+          สมัครบัญชีทดลองด้วยชื่อผู้ใช้
+          และรหัสผ่านที่กำหนดเอง
+          เพื่อเข้าสู่ระบบและจัดการรายการจอง
+        </p>
 
-    </div>
+        <a href="#" class="card-link cloud-link">
+          ลงทะเบียนบัญชีทดลอง →
+        </a>
 
-    <div class="card service-card">
-
-      <div class="icon">👨‍💼</div>
-
-      <h3>ผู้ดูแลระบบ</h3>
-
-      <p>
-        ผู้ดูแลสามารถตรวจสอบ
-        และจัดการสถานะคิว
-        ในระบบต้นแบบ
-      </p>
-
-      <a
-        href="#"
-        class="btn small cloud-link">
-        เข้าสู่ระบบ Admin
-      </a>
-
-    </div>
-
-    <div class="card service-card">
-
-      <div class="icon">☁️</div>
-
-      <h3>ข้อมูลคิวออนไลน์</h3>
-
-      <p>
-        ใช้ Google Sheets เป็น
-        ฐานข้อมูลทดลอง
-        และซิงก์คิวข้ามเครื่อง
-      </p>
-
-      <a
-        href="#"
-        class="btn small cloud-link">
-        เปิดระบบ Cloud
-      </a>
+      </article>
 
     </div>
 
   </div>
-
 </section>
 
-<!-- ======================== -->
 <!-- DEPARTMENTS -->
-<!-- ======================== -->
+<section class="section" id="departments">
+  <div class="container">
 
-<section id="departments">
+    <div class="section-heading">
+      <div class="section-tag">SERVICE DEPARTMENTS</div>
+      <h2>แผนกบริการที่รองรับในระบบต้นแบบ</h2>
+      <p>
+        รายการแผนกต่อไปนี้ใช้สำหรับทดสอบ
+        การจำแนกประเภทการจองคิวในโครงงาน
+      </p>
+    </div>
 
-  <div class="section-heading">
+    <div class="department-grid">
 
-    <h2>🏥 แผนกที่เปิดให้ทดลองจอง</h2>
+      <div class="department">
+        <div class="department-mark">01</div>
+        <div>
+          <strong>ตรวจโรคทั่วไป</strong>
+          <small>General Practice</small>
+        </div>
+      </div>
 
-    <p>
-      เลือกแผนกที่ต้องการในหน้าจองคิว
-    </p>
+      <div class="department">
+        <div class="department-mark">02</div>
+        <div>
+          <strong>อายุรกรรม</strong>
+          <small>Internal Medicine</small>
+        </div>
+      </div>
+
+      <div class="department">
+        <div class="department-mark">03</div>
+        <div>
+          <strong>ศัลยกรรม</strong>
+          <small>Surgery</small>
+        </div>
+      </div>
+
+      <div class="department">
+        <div class="department-mark">04</div>
+        <div>
+          <strong>กุมารเวชกรรม</strong>
+          <small>Pediatrics</small>
+        </div>
+      </div>
+
+      <div class="department">
+        <div class="department-mark">05</div>
+        <div>
+          <strong>ทันตกรรม</strong>
+          <small>Dentistry</small>
+        </div>
+      </div>
+
+    </div>
 
   </div>
-
-  <div class="grid">
-
-    <div class="department-item">
-      <span>🩺</span>
-      ตรวจโรคทั่วไป
-    </div>
-
-    <div class="department-item">
-      <span>❤️</span>
-      อายุรกรรม
-    </div>
-
-    <div class="department-item">
-      <span>🏥</span>
-      ศัลยกรรม
-    </div>
-
-    <div class="department-item">
-      <span>👶</span>
-      กุมารเวชกรรม
-    </div>
-
-    <div class="department-item">
-      <span>🦷</span>
-      ทันตกรรม
-    </div>
-
-  </div>
-
 </section>
 
-<!-- ======================== -->
-<!-- HOW TO USE -->
-<!-- ======================== -->
+<!-- PROCEDURE -->
+<section class="section section-white" id="procedure">
+  <div class="container">
 
-<section id="howto">
-
-  <div class="section-heading">
-
-    <h2>วิธีใช้งาน MedLinkQueue</h2>
-
-    <p>
-      เริ่มจองคิวได้ใน 3 ขั้นตอน
-    </p>
-
-  </div>
-
-  <div class="grid">
-
-    <div class="card">
-
-      <div class="step-number">1</div>
-
-      <h3>สมัครสมาชิก</h3>
-
+    <div class="section-heading">
+      <div class="section-tag">USER GUIDELINES</div>
+      <h2>ขั้นตอนการใช้งานระบบ</h2>
       <p>
-        กดเข้าสู่ระบบออนไลน์
-        แล้วเลือกสมัครสมาชิก
-        ตั้ง Username และ Password
-        ของตัวเอง
+        กระบวนการจองคิวออนไลน์สำหรับบัญชีผู้ทดลองใช้งาน
       </p>
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <span class="step-number">01</span>
+        <h3>ลงทะเบียนหรือเข้าสู่ระบบ</h3>
+        <p>
+          เข้าสู่หน้าบริการออนไลน์
+          สมัครบัญชีด้วย Username และ Password
+          หรือใช้บัญชีทดลองที่ลงทะเบียนไว้
+        </p>
+      </div>
+
+      <div class="step">
+        <span class="step-number">02</span>
+        <h3>บันทึกคำขอจองคิว</h3>
+        <p>
+          เลือกแผนกและวันที่ต้องการรับบริการ
+          จากนั้นตรวจสอบข้อมูลและยืนยันการจอง
+          ระบบจะจัดเก็บรายการในฐานข้อมูลออนไลน์
+        </p>
+      </div>
+
+      <div class="step">
+        <span class="step-number">03</span>
+        <h3>ติดตามสถานะรายการ</h3>
+        <p>
+          ตรวจสอบหมายเลขคิวและสถานะ
+          ซึ่งสามารถเปลี่ยนแปลงได้จาก
+          การดำเนินการของบัญชีเจ้าหน้าที่ทดลอง
+        </p>
+      </div>
 
     </div>
 
-    <div class="card">
-
-      <div class="step-number">2</div>
-
-      <h3>เลือกแผนกและวัน</h3>
-
-      <p>
-        เข้าสู่ระบบ
-        เลือกแผนกและวันที่ต้องการ
-        จากนั้นยืนยันการจองคิว
-      </p>
-
-    </div>
-
-    <div class="card">
-
-      <div class="step-number">3</div>
-
-      <h3>ตรวจสอบคิว</h3>
-
-      <p>
-        ตรวจสอบหมายเลขคิว
-        และสถานะการจอง
-        ผ่านระบบออนไลน์
-      </p>
-
+    <div style="text-align:center;margin-top:34px">
+      <a href="#" class="btn btn-primary cloud-link">
+        เริ่มต้นใช้งานระบบจองคิว
+      </a>
     </div>
 
   </div>
-
 </section>
 
-<!-- ======================== -->
-<!-- CLOUD SYSTEM -->
-<!-- ======================== -->
+<!-- STAFF SECTION -->
+<section class="staff-section" id="staff">
+  <div class="container staff-layout">
 
-<section id="cloud">
+    <div class="staff-text">
+      <small>STAFF ACCESS</small>
 
-  <div class="online-banner">
+      <h2>ระบบสำหรับบุคลากรและผู้ดูแล</h2>
 
-    <h2>
-      ☁️ MedLinkQueue Cloud
-    </h2>
+      <p>
+        พื้นที่สำหรับบัญชีแพทย์และผู้ดูแลระบบทดลอง
+        เพื่อเข้าถึงรายการคิวตามสิทธิ์ที่ได้รับ
+        ตรวจสอบรายการ และปรับปรุงสถานะ
+        การดำเนินงานผ่านระบบออนไลน์
+      </p>
+    </div>
 
-    <p>
-      ระบบจองคิวออนไลน์ที่เชื่อมต่อ
-      Google Apps Script และ Google Sheets
-      สำหรับทดลองใช้งานข้ามอุปกรณ์
-    </p>
-
-    <p>
-      ผู้ทดลองสามารถสมัครสมาชิกด้วย
-      Username และ Password
-      ส่วนแพทย์และผู้ดูแลใช้บัญชี
-      ทดสอบที่จัดเตรียมไว้
-    </p>
-
-    <a
-      href="#"
-      class="btn white cloud-link">
-      🚀 เข้าสู่ระบบจองคิวออนไลน์
+    <a href="#" class="btn btn-white cloud-link">
+      เข้าสู่ระบบสำหรับบุคลากร →
     </a>
 
   </div>
-
 </section>
 
-<!-- ======================== -->
-<!-- NOTICE -->
-<!-- ======================== -->
+<!-- INFORMATION -->
+<section class="section" id="information">
+  <div class="container">
 
-<div class="notice">
+    <div class="section-heading">
+      <div class="section-tag">PROJECT INFORMATION</div>
+      <h2>ข้อมูลเกี่ยวกับระบบ MedLinkQueue</h2>
+      <p>
+        รายละเอียดขอบเขตการพัฒนาและข้อกำหนด
+        ของระบบต้นแบบสำหรับการศึกษา
+      </p>
+    </div>
 
-  ⚠️ <strong>ประกาศสำคัญ:</strong>
-  MedLinkQueue เป็นเว็บไซต์ต้นแบบเพื่อการศึกษา
-  ไม่ใช่บริการจองคิวของโรงพยาบาลจริง
-  กรุณาใช้ชื่อและข้อมูลสมมติเท่านั้น
-  และไม่ใช้รหัสผ่านเดียวกับบัญชีสำคัญ
+    <div class="info-grid">
 
-</div>
+      <div class="info-panel">
+
+        <h3>วัตถุประสงค์ของโครงการ</h3>
+
+        <p>
+          พัฒนาระบบต้นแบบสำหรับศึกษากระบวนการ
+          จองคิวและติดตามสถานะบริการ
+          โดยใช้เทคโนโลยีเว็บแอปพลิเคชัน
+          และฐานข้อมูลออนไลน์
+        </p>
+
+        <ul>
+          <li>ทดลองการจัดการบัญชีผู้ใช้งาน</li>
+          <li>ทดลองการบันทึกและเรียกดูรายการคิว</li>
+          <li>ทดลองการเปลี่ยนสถานะโดยบุคลากร</li>
+          <li>ศึกษาแนวทางเชื่อมต่อระบบข้ามอุปกรณ์</li>
+        </ul>
+
+      </div>
+
+      <div class="info-panel">
+
+        <h3>ขอบเขตการให้บริการ</h3>
+
+        <p>
+          ระบบปัจจุบันเป็นเว็บไซต์ต้นแบบ
+          ที่ใช้ Google Apps Script และ Google Sheets
+          เพื่อทดลองจัดเก็บข้อมูลออนไลน์
+        </p>
+
+        <ul>
+          <li>รองรับการใช้งานผ่านเว็บเบราว์เซอร์</li>
+          <li>รองรับบัญชีผู้ทดลองและบัญชีบุคลากร</li>
+          <li>แสดงรายการคิวโดยไม่เปิดเผยชื่อผู้ป่วย</li>
+          <li>ไม่รองรับการนัดหมายกับโรงพยาบาลจริง</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+    <div class="project-notice">
+
+      <strong>ประกาศเกี่ยวกับสถานะโครงการ</strong>
+
+      <p>
+        MedLinkQueue เป็นผลงานต้นแบบเพื่อการศึกษา
+        ที่พัฒนาขึ้นในบริบทการจำลองกระบวนการจองคิว
+        โรงพยาบาลบ้านบึง ไม่ใช่เว็บไซต์ทางการ
+        และไม่ได้เป็นช่องทางให้บริการนัดหมายของโรงพยาบาล
+        ผู้ทดลองควรใช้เฉพาะข้อมูลสมมติ
+        และไม่ใช้รหัสผ่านเดียวกับบัญชีสำคัญ
+      </p>
+
+    </div>
+
+  </div>
+</section>
 
 </main>
 
-<!-- ======================== -->
 <!-- FOOTER -->
-<!-- ======================== -->
-
 <footer>
+  <div class="container">
 
-  <strong>💙 MedLinkQueue</strong>
+    <div class="footer-grid">
 
-  <div>
-    ระบบจองคิวโรงพยาบาลต้นแบบ
+      <div>
+
+        <div class="footer-title">
+          MedLinkQueue
+        </div>
+
+        <div class="footer-sub">
+          ระบบต้นแบบบริหารการนัดหมายและคิวบริการ
+          เพื่อศึกษาการประยุกต์ใช้เทคโนโลยีสารสนเทศ
+          ในกระบวนการบริการทางการแพทย์
+        </div>
+
+      </div>
+
+      <div>
+
+        <h4>เมนูเว็บไซต์</h4>
+
+        <a href="#home">หน้าหลัก</a>
+        <a href="#services">บริการออนไลน์</a>
+        <a href="#departments">แผนกบริการ</a>
+        <a href="#procedure">ขั้นตอนการใช้งาน</a>
+        <a href="#information">ข้อมูลโครงการ</a>
+
+      </div>
+
+      <div>
+
+        <h4>การเข้าใช้งาน</h4>
+
+        <a href="#" class="cloud-link">
+          ระบบบัญชีผู้รับบริการ
+        </a>
+
+        <a href="#" class="cloud-link">
+          ระบบสำหรับบุคลากร
+        </a>
+
+        <a href="#" class="cloud-link">
+          ตรวจสอบรายการคิว
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <span>
+        © <span id="year">2026</span>
+        MedLinkQueue. Educational Prototype.
+      </span>
+
+      <span>
+        ระบบต้นแบบเพื่อการศึกษา |
+        ไม่มีความเกี่ยวข้องกับการให้บริการทางการแพทย์จริง
+      </span>
+
+    </div>
+
   </div>
-
-  <div>
-    © 2026 MedLinkQueue
-    | โครงงานเพื่อการศึกษา
-  </div>
-
 </footer>
-
-<!-- ======================== -->
-<!-- GOOGLE CLOUD LINK -->
-<!-- ======================== -->
 
 <script>
 "use strict";
 
-// =====================================
-// GOOGLE APPS SCRIPT WEB APP URL
-// =====================================
+// ======================================
+// MEDLINKQUEUE CLOUD CONNECTION
+// ======================================
 
-// ลิงก์ที่ได้จาก Deploy ของคุณ
+// Google Apps Script ที่คุณ Deploy แล้ว
 const CLOUD_URL =
-  "https://script.google.com/macros/s/AKfycbzirF2opuT9jKnwrLmzvrVG--qsmijjwd_kMyB_zPqTRnKOCKEMxc6jkLtOgYS_3lZe/exec";
+"https://script.google.com/macros/s/AKfycbzirF2opuT9jKnwrLmzvrVG--qsmijjwd_kMyB_zPqTRnKOCKEMxc6jkLtOgYS_3lZe/exec";
 
-// =====================================
-// CONNECT LINKS
-// =====================================
-
-// ทุกปุ่มที่มี class cloud-link
-// จะเปิดระบบคิวออนไลน์เดียวกัน
-
+// ทุกปุ่มบริการจะเปิดระบบออนไลน์เดียวกัน
 document.querySelectorAll(".cloud-link")
   .forEach(link => {
-
     link.href = CLOUD_URL;
-
     link.target = "_blank";
-
     link.rel = "noopener noreferrer";
+  });
+
+// ======================================
+// RESPONSIVE MOBILE MENU
+// ======================================
+
+const menuToggle =
+  document.getElementById("menuToggle");
+
+const mainNav =
+  document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", () => {
+
+  const opened =
+    mainNav.classList.toggle("open");
+
+  menuToggle.setAttribute(
+    "aria-expanded",
+    String(opened)
+  );
+
+  menuToggle.textContent =
+    opened ? "×" : "☰";
+
+});
+
+mainNav.querySelectorAll("a")
+  .forEach(link => {
+
+    link.addEventListener("click", () => {
+
+      mainNav.classList.remove("open");
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        "false"
+      );
+
+      menuToggle.textContent = "☰";
+
+    });
 
   });
 
-// =====================================
-// END
-// =====================================
+// ======================================
+// FOOTER YEAR
+// ======================================
+
+document.getElementById("year")
+  .textContent = new Date().getFullYear();
+
 </script>
 
 </body>
