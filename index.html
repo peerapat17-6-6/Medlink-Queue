@@ -3,888 +3,886 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087eb9">
+
 <title>MedLinkQueue | ระบบจองคิวโรงพยาบาล</title>
+
+<meta name="description"
+content="MedLinkQueue ระบบจองคิวโรงพยาบาลต้นแบบ สมัครสมาชิก จองคิว และตรวจสอบสถานะออนไลน์">
+
 <style>
-:root{--blue:#087fb9;--dark:#075e8c;--bg:#f2f8fc;--ink:#193b50;--line:#dceaf2}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Thai",sans-serif;line-height:1.6}
-button,input,select,textarea{font:inherit}
-button{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:#fff;cursor:pointer;font-weight:600}
-button:hover{filter:brightness(.93)}
-button:disabled{opacity:.5}
-button.alt{background:#e3f2fa;color:var(--dark)}
-button.red{background:#cf4355}
-header{background:linear-gradient(110deg,#087db7,#29bad0);color:#fff;padding:15px}
-.wrap{max-width:1100px;margin:auto;padding:0 15px}
-.top,.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-size:25px;font-weight:800}
-.logo small{display:block;font-size:12px;font-weight:400}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-nav button{background:#ffffff24;border:1px solid #ffffff55;padding:8px 12px}
-main{min-height:75vh;padding-top:20px!important;padding-bottom:28px!important}
-[hidden]{display:none!important}
-.hero{background:linear-gradient(110deg,#def5ff,#fff);padding:35px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.hero h1{font-size:clamp(25px,4vw,38px);color:var(--dark);margin:0}
-.hero .emoji{font-size:85px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{background:#fff;border-radius:16px;padding:21px;margin:16px 0;box-shadow:0 4px 20px #1544640d}
-.card h2,.card h3{color:var(--blue);margin-top:0}
-.form-card{max-width:470px;margin:25px auto}
-label{display:block;font-weight:600;margin:12px 0 5px}
-input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}
-textarea{min-height:85px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid #27b9d177}
-.full{width:100%;margin-top:16px}
-.notice{background:#fff2d7;color:#765713;border-radius:10px;padding:12px;margin-bottom:16px}
-.msg{background:#dcf7e7;color:#135d3d;border-radius:10px;padding:12px;margin-bottom:16px}
-.msg.error{background:#ffe4e6;color:#9a2737}
-.muted{color:#6b8495}
-.badge{display:inline-block;border-radius:22px;background:#e1f4fc;color:var(--dark);padding:5px 11px;font-size:13px;font-weight:700}
-.dashhead{background:linear-gradient(100deg,#087db7,#2bb8d0);color:white;border-radius:17px;padding:21px}
-.dashhead h2{margin:0}
-.item{border:1px solid var(--line);border-radius:12px;padding:15px;margin:11px 0;overflow-wrap:anywhere}
-.item p{margin:6px 0}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
-.stat{background:#fff;text-align:center;border-radius:14px;padding:18px}
-.stat strong{display:block;font-size:29px;color:var(--blue)}
-.empty{text-align:center;color:#8299a8;padding:25px}
-footer{text-align:center;background:#e5f2f9;color:#748d9d;padding:23px;font-size:13px}
-@media(max-width:700px){
-.grid,.two{grid-template-columns:1fr}
-.hero{padding:22px}
-.hero .emoji{display:none}
-.logo{font-size:21px}
-.card{padding:17px}
-nav button{font-size:12px}
+:root {
+  --blue:#087eb9;
+  --dark:#075f8d;
+  --cyan:#25b6d2;
+  --bg:#f2f8fc;
+  --text:#19394f;
+  --muted:#6d8596;
+  --border:#dbe9f1;
+  --white:#fff;
+  --green:#15976a;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,
+    "Noto Sans Thai",sans-serif;
+  line-height:1.7;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button {
+  font:inherit;
+  cursor:pointer;
+}
+
+.container {
+  max-width:1150px;
+  margin:auto;
+  padding:0 18px;
+}
+
+/* HEADER */
+
+header {
+  background:linear-gradient(
+    110deg,
+    #087db7,
+    #2bbad2
+  );
+  color:white;
+  box-shadow:0 3px 15px #00000012;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.header-inner {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  padding-top:15px;
+  padding-bottom:15px;
+}
+
+.logo {
+  font-size:25px;
+  font-weight:800;
+  line-height:1.3;
+}
+
+.logo small {
+  display:block;
+  font-size:12px;
+  font-weight:400;
+}
+
+nav {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+nav a {
+  padding:9px 13px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:600;
+}
+
+nav a:hover {
+  background:#ffffff25;
+}
+
+nav .login-link {
+  background:#ffffff;
+  color:var(--dark);
+}
+
+nav .login-link:hover {
+  background:#eaf8ff;
+}
+
+/* BUTTONS */
+
+.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  border:0;
+  border-radius:12px;
+  padding:13px 22px;
+  font-weight:700;
+  text-align:center;
+  background:var(--blue);
+  color:white;
+  transition:.2s;
+}
+
+.btn:hover {
+  background:var(--dark);
+  transform:translateY(-2px);
+}
+
+.btn.white {
+  background:white;
+  color:var(--dark);
+}
+
+.btn.white:hover {
+  background:#eaf8ff;
+}
+
+.btn.outline {
+  background:transparent;
+  color:var(--blue);
+  border:2px solid var(--blue);
+}
+
+.btn.outline:hover {
+  background:#e7f5fc;
+}
+
+.btn.small {
+  padding:10px 16px;
+  font-size:14px;
+}
+
+/* HERO */
+
+.hero {
+  margin-top:23px;
+  background:linear-gradient(
+    115deg,
+    #dbf4ff,
+    #ffffff
+  );
+  border-radius:23px;
+  padding:45px 38px;
+  display:grid;
+  grid-template-columns:1.45fr 1fr;
+  gap:25px;
+  align-items:center;
+  overflow:hidden;
+}
+
+.hero h1 {
+  font-size:clamp(27px,4vw,43px);
+  line-height:1.35;
+  margin:0 0 15px;
+  color:var(--dark);
+}
+
+.hero p {
+  font-size:16px;
+  color:#567589;
+  max-width:570px;
+}
+
+.hero-buttons {
+  display:flex;
+  gap:11px;
+  flex-wrap:wrap;
+  margin-top:23px;
+}
+
+.hero-graphic {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:240px;
+}
+
+.hospital-emoji {
+  font-size:125px;
+  line-height:1.3;
+}
+
+.hero-label {
+  background:white;
+  border-radius:30px;
+  padding:9px 16px;
+  color:var(--blue);
+  font-weight:700;
+  box-shadow:0 4px 20px #164c6514;
+}
+
+/* SECTIONS */
+
+section {
+  scroll-margin-top:105px;
+}
+
+.section-heading {
+  text-align:center;
+  margin:38px 0 23px;
+}
+
+.section-heading h2 {
+  font-size:27px;
+  color:var(--dark);
+  margin:0;
+}
+
+.section-heading p {
+  color:var(--muted);
+  margin:7px 0 0;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:17px;
+}
+
+.card {
+  background:white;
+  border-radius:17px;
+  padding:25px;
+  box-shadow:0 5px 20px #1447630d;
+  border:1px solid #eaf2f7;
+}
+
+.card h3 {
+  color:var(--dark);
+  margin:10px 0;
+  font-size:19px;
+}
+
+.card p {
+  color:var(--muted);
+}
+
+.icon {
+  font-size:42px;
+}
+
+.service-card {
+  transition:.2s;
+}
+
+.service-card:hover {
+  transform:translateY(-4px);
+}
+
+.service-card .btn {
+  margin-top:10px;
+}
+
+.department-item {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  font-weight:600;
+}
+
+.department-item span {
+  font-size:28px;
+}
+
+/* HOW IT WORKS */
+
+.step-number {
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#e1f4fb;
+  color:var(--dark);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-size:20px;
+}
+
+/* ONLINE BANNER */
+
+.online-banner {
+  background:linear-gradient(
+    115deg,
+    #087eb9,
+    #27b7d1
+  );
+  color:white;
+  padding:34px;
+  border-radius:20px;
+  margin:42px 0 26px;
+}
+
+.online-banner h2 {
+  margin:0 0 10px;
+  color:white;
+}
+
+.online-banner p {
+  opacity:.95;
+}
+
+.online-banner .btn {
+  margin-top:10px;
+}
+
+.notice {
+  background:#fff1d4;
+  color:#775717;
+  padding:15px 18px;
+  border-radius:12px;
+  margin:24px 0;
+  font-size:14px;
+}
+
+/* FOOTER */
+
+footer {
+  background:#e5f2f9;
+  color:#6c8798;
+  text-align:center;
+  padding:29px 15px;
+  margin-top:30px;
+}
+
+footer strong {
+  color:var(--dark);
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+  .hero {
+    grid-template-columns:1fr;
+    padding:30px;
+  }
+
+  .hero-graphic {
+    display:none;
+  }
+
+  .grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:600px) {
+  .logo {
+    font-size:22px;
+  }
+
+  nav a {
+    font-size:12px;
+    padding:8px 10px;
+  }
+
+  .hero {
+    padding:25px 21px;
+  }
+
+  .hero h1 {
+    font-size:27px;
+  }
+
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .card {
+    padding:20px;
+  }
+
+  .section-heading h2 {
+    font-size:23px;
+  }
+
+  .hero-buttons {
+    flex-direction:column;
+  }
+
+  .hero-buttons .btn {
+    width:100%;
+  }
+
+  .online-banner {
+    padding:24px;
+  }
 }
 </style>
 </head>
+
 <body>
 
+<!-- ======================== -->
+<!-- HEADER -->
+<!-- ======================== -->
+
 <header>
-<div class="wrap top">
-<div class="logo">
-💙 MedLinkQueue
-<small>ระบบจองคิวโรงพยาบาลบ้านบึง</small>
-</div>
-<nav>
-<button data-go="home">หน้าหลัก</button>
-<button id="navDash" data-go="dashboard" hidden>แดชบอร์ด</button>
-<button id="navLogin" data-go="login">เข้าสู่ระบบ</button>
-<button id="navRegister" data-go="register">สมัครสมาชิก</button>
-<button id="navLogout" hidden>ออกจากระบบ</button>
-</nav>
-</div>
+  <div class="container header-inner">
+
+    <a class="logo" href="#home">
+      💙 MedLinkQueue
+      <small>
+        ระบบจองคิวโรงพยาบาลบ้านบึง
+      </small>
+    </a>
+
+    <nav>
+      <a href="#home">
+        หน้าหลัก
+      </a>
+
+      <a href="#services">
+        บริการ
+      </a>
+
+      <a href="#departments">
+        แผนก
+      </a>
+
+      <a href="#howto">
+        วิธีใช้งาน
+      </a>
+
+      <a
+        id="navLogin"
+        href="#"
+        class="login-link cloud-link">
+        เข้าสู่ระบบ
+      </a>
+    </nav>
+
+  </div>
 </header>
 
-<main class="wrap">
+<main class="container">
+
+<!-- ======================== -->
+<!-- HOME -->
+<!-- ======================== -->
+
+<section id="home">
+
+  <div class="hero">
+
+    <div>
+
+      <h1>
+        🏥 จองคิวโรงพยาบาล
+        ออนไลน์ได้ง่ายกว่าเดิม
+      </h1>
+
+      <p>
+        ยินดีต้อนรับสู่ MedLinkQueue
+        ระบบจองคิวออนไลน์ต้นแบบ
+        ที่ช่วยให้ผู้ทดลองสมัครสมาชิก
+        จองคิว และตรวจสอบสถานะ
+        ได้สะดวกจากทุกอุปกรณ์
+      </p>
+
+      <div class="hero-buttons">
+
+        <a
+          href="#"
+          class="btn cloud-link">
+          📅 เริ่มจองคิวออนไลน์
+        </a>
+
+        <a
+          href="#services"
+          class="btn outline">
+          ดูบริการทั้งหมด
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-graphic">
+      <div class="hospital-emoji">🏥</div>
+      <div class="hero-label">
+        ☁️ Online Queue System
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================== -->
+<!-- SERVICES -->
+<!-- ======================== -->
+
+<section id="services">
+
+  <div class="section-heading">
+    <h2>บริการของเรา</h2>
+    <p>
+      เลือกใช้บริการระบบจองคิวออนไลน์
+    </p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card service-card">
+
+      <div class="icon">📝</div>
+
+      <h3>สมัครสมาชิก</h3>
+
+      <p>
+        สร้างบัญชีด้วย Username
+        และ Password ที่ตั้งเอง
+        ไม่ต้องใช้อีเมล
+      </p>
+
+      <a
+        href="#"
+        class="btn small cloud-link">
+        สมัครสมาชิก
+      </a>
+
+    </div>
+
+    <div class="card service-card">
+
+      <div class="icon">📅</div>
+
+      <h3>จองคิวออนไลน์</h3>
+
+      <p>
+        เลือกแผนกและวันที่ต้องการ
+        จองคิวผ่านระบบออนไลน์
+      </p>
+
+      <a
+        href="#"
+        class="btn small cloud-link">
+        จองคิว
+      </a>
+
+    </div>
+
+    <div class="card service-card">
+
+      <div class="icon">🔎</div>
+
+      <h3>ตรวจสอบสถานะ</h3>
+
+      <p>
+        ดูเลขคิว วันที่ แผนก
+        และสถานะคิวจากอุปกรณ์ต่าง ๆ
+      </p>
+
+      <a
+        href="#"
+        class="btn small cloud-link">
+        ตรวจสอบคิว
+      </a>
+
+    </div>
+
+    <div class="card service-card">
+
+      <div class="icon">🩺</div>
+
+      <h3>ระบบสำหรับแพทย์</h3>
+
+      <p>
+        แพทย์เข้าสู่ระบบเพื่อเรียกคิว
+        เริ่มตรวจ และเปลี่ยนสถานะ
+      </p>
+
+      <a
+        href="#"
+        class="btn small cloud-link">
+        เข้าสู่ระบบแพทย์
+      </a>
+
+    </div>
+
+    <div class="card service-card">
+
+      <div class="icon">👨‍💼</div>
+
+      <h3>ผู้ดูแลระบบ</h3>
+
+      <p>
+        ผู้ดูแลสามารถตรวจสอบ
+        และจัดการสถานะคิว
+        ในระบบต้นแบบ
+      </p>
+
+      <a
+        href="#"
+        class="btn small cloud-link">
+        เข้าสู่ระบบ Admin
+      </a>
+
+    </div>
+
+    <div class="card service-card">
+
+      <div class="icon">☁️</div>
+
+      <h3>ข้อมูลคิวออนไลน์</h3>
+
+      <p>
+        ใช้ Google Sheets เป็น
+        ฐานข้อมูลทดลอง
+        และซิงก์คิวข้ามเครื่อง
+      </p>
+
+      <a
+        href="#"
+        class="btn small cloud-link">
+        เปิดระบบ Cloud
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================== -->
+<!-- DEPARTMENTS -->
+<!-- ======================== -->
+
+<section id="departments">
+
+  <div class="section-heading">
+
+    <h2>🏥 แผนกที่เปิดให้ทดลองจอง</h2>
+
+    <p>
+      เลือกแผนกที่ต้องการในหน้าจองคิว
+    </p>
+
+  </div>
+
+  <div class="grid">
+
+    <div class="department-item">
+      <span>🩺</span>
+      ตรวจโรคทั่วไป
+    </div>
+
+    <div class="department-item">
+      <span>❤️</span>
+      อายุรกรรม
+    </div>
+
+    <div class="department-item">
+      <span>🏥</span>
+      ศัลยกรรม
+    </div>
+
+    <div class="department-item">
+      <span>👶</span>
+      กุมารเวชกรรม
+    </div>
+
+    <div class="department-item">
+      <span>🦷</span>
+      ทันตกรรม
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================== -->
+<!-- HOW TO USE -->
+<!-- ======================== -->
+
+<section id="howto">
+
+  <div class="section-heading">
+
+    <h2>วิธีใช้งาน MedLinkQueue</h2>
+
+    <p>
+      เริ่มจองคิวได้ใน 3 ขั้นตอน
+    </p>
+
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <div class="step-number">1</div>
+
+      <h3>สมัครสมาชิก</h3>
+
+      <p>
+        กดเข้าสู่ระบบออนไลน์
+        แล้วเลือกสมัครสมาชิก
+        ตั้ง Username และ Password
+        ของตัวเอง
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="step-number">2</div>
+
+      <h3>เลือกแผนกและวัน</h3>
+
+      <p>
+        เข้าสู่ระบบ
+        เลือกแผนกและวันที่ต้องการ
+        จากนั้นยืนยันการจองคิว
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="step-number">3</div>
+
+      <h3>ตรวจสอบคิว</h3>
+
+      <p>
+        ตรวจสอบหมายเลขคิว
+        และสถานะการจอง
+        ผ่านระบบออนไลน์
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================== -->
+<!-- CLOUD SYSTEM -->
+<!-- ======================== -->
+
+<section id="cloud">
+
+  <div class="online-banner">
+
+    <h2>
+      ☁️ MedLinkQueue Cloud
+    </h2>
+
+    <p>
+      ระบบจองคิวออนไลน์ที่เชื่อมต่อ
+      Google Apps Script และ Google Sheets
+      สำหรับทดลองใช้งานข้ามอุปกรณ์
+    </p>
+
+    <p>
+      ผู้ทดลองสามารถสมัครสมาชิกด้วย
+      Username และ Password
+      ส่วนแพทย์และผู้ดูแลใช้บัญชี
+      ทดสอบที่จัดเตรียมไว้
+    </p>
+
+    <a
+      href="#"
+      class="btn white cloud-link">
+      🚀 เข้าสู่ระบบจองคิวออนไลน์
+    </a>
+
+  </div>
+
+</section>
+
+<!-- ======================== -->
+<!-- NOTICE -->
+<!-- ======================== -->
 
 <div class="notice">
-⚠️ เว็บไซต์ต้นแบบเพื่อการศึกษา ใช้ข้อมูลสมมติเท่านั้น
-ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ ไม่เชื่อมกับโรงพยาบาลจริง
-</div>
 
-<div id="msg" class="msg" role="status" hidden></div>
-
-<!-- HOME -->
-<section id="home" class="page">
-
-<div class="hero">
-<div>
-<h1>จองคิวโรงพยาบาลออนไลน์</h1>
-<p>
-เลือกแผนก จองวันเข้ารับบริการ
-และติดตามสถานะคิวได้ง่าย ๆ
-</p>
-<button data-go="dashboard">เริ่มจองคิว</button>
-</div>
-<div class="emoji">🏥</div>
-</div>
-
-<div class="grid" style="margin-top:16px">
-<div class="card">
-<h3>📅 จองคิว</h3>
-<p>เลือกแผนกและวันนัด</p>
-<button data-go="dashboard">จองคิว</button>
-</div>
-
-<div class="card">
-<h3>🔎 ตรวจสอบสถานะ</h3>
-<p>ตรวจสอบรายการจองของคุณ</p>
-<button data-go="dashboard">ตรวจสอบ</button>
-</div>
-
-<div class="card">
-<h3>🩺 สำหรับแพทย์</h3>
-<p>ดูและจัดการสถานะคิว</p>
-<button data-go="login">เข้าสู่ระบบ</button>
-</div>
-</div>
-
-<div class="card">
-<h3>📢 ประกาศ</h3>
-<p>
-MedLinkQueue เป็นโครงงานจำลอง
-ไม่ได้เปิดให้บริการผู้ป่วยจริง
-</p>
-</div>
-
-</section>
-
-<!-- LOGIN -->
-<section id="login" class="page" hidden>
-<div class="card form-card">
-<h2>🔐 เข้าสู่ระบบ</h2>
-
-<form id="loginForm">
-
-<label for="loginUser">Username</label>
-<input id="loginUser" autocomplete="username" required>
-
-<label for="loginPass">Password</label>
-<input id="loginPass"
-type="password"
-autocomplete="current-password"
-required>
-
-<button type="submit" class="full">เข้าสู่ระบบ</button>
-
-</form>
-
-<p>
-ยังไม่มีบัญชี?
-<button class="alt" data-go="register">สมัครสมาชิก</button>
-</p>
-</div>
-</section>
-
-<!-- REGISTER -->
-<section id="register" class="page" hidden>
-<div class="card form-card">
-
-<h2>📝 สมัครสมาชิกผู้ป่วย</h2>
-
-<form id="registerForm">
-
-<label for="regName">ชื่อแสดงผล (ชื่อสมมติ)</label>
-<input id="regName" maxlength="60" required>
-
-<label for="regUser">Username</label>
-<input id="regUser"
-minlength="4"
-maxlength="24"
-pattern="[A-Za-z0-9_]{4,24}"
-title="ใช้ a-z, 0-9 และ _ จำนวน 4-24 ตัว"
-autocomplete="username"
-required>
-
-<label for="regPass">Password (อย่างน้อย 8 ตัว)</label>
-<input id="regPass"
-type="password"
-minlength="8"
-autocomplete="new-password"
-required>
-
-<label for="regConfirm">ยืนยัน Password</label>
-<input id="regConfirm"
-type="password"
-minlength="8"
-autocomplete="new-password"
-required>
-
-<button type="submit" class="full">สมัครสมาชิก</button>
-
-</form>
-<p class="muted">บัญชีใหม่จะเป็นผู้ป่วยโดยอัตโนมัติ</p>
-</div>
-</section>
-
-<!-- DASHBOARD -->
-<section id="dashboard" class="page" hidden>
-
-<div class="dashhead between">
-<div>
-<h2 id="hello">แดชบอร์ด</h2>
-<div id="usernameDisplay"></div>
-</div>
-<span id="roleBadge" class="badge"></span>
-</div>
-
-<!-- PATIENT -->
-<div id="patientPanel" hidden>
-
-<div class="card">
-<h2>📅 จองคิวใหม่</h2>
-
-<form id="bookingForm">
-
-<div class="grid two">
-<div>
-<label for="dept">แผนก</label>
-<select id="dept" required>
-<option value="">เลือกแผนก</option>
-<option>ตรวจโรคทั่วไป</option>
-<option>อายุรกรรม</option>
-<option>ศัลยกรรม</option>
-<option>กุมารเวชกรรม</option>
-<option>ทันตกรรม</option>
-</select>
-</div>
-
-<div>
-<label for="visitDate">วันที่เข้ารับบริการ</label>
-<input id="visitDate" type="date" required>
-</div>
-</div>
-
-<label for="note">หมายเหตุสมมติ</label>
-<textarea id="note"
-maxlength="300"
-placeholder="ไม่กรอกข้อมูลสุขภาพจริง"></textarea>
-
-<button type="submit" class="full">
-ยืนยันการจอง
-</button>
-
-</form>
-</div>
-
-<div class="card">
-<h2>📋 คิวของฉัน</h2>
-<div id="patientList"></div>
-</div>
+  ⚠️ <strong>ประกาศสำคัญ:</strong>
+  MedLinkQueue เป็นเว็บไซต์ต้นแบบเพื่อการศึกษา
+  ไม่ใช่บริการจองคิวของโรงพยาบาลจริง
+  กรุณาใช้ชื่อและข้อมูลสมมติเท่านั้น
+  และไม่ใช้รหัสผ่านเดียวกับบัญชีสำคัญ
 
 </div>
-
-<!-- DOCTOR -->
-<div id="doctorPanel" hidden>
-<div class="card">
-<h2>🩺 แดชบอร์ดแพทย์</h2>
-<p class="muted">
-บัญชีแพทย์สาธิตดูคิวได้ทุกแผนก
-</p>
-<div id="doctorList"></div>
-</div>
-</div>
-
-<!-- ADMIN -->
-<div id="adminPanel" hidden>
-
-<div class="grid" style="margin-top:16px">
-
-<div class="stat">
-คิวทั้งหมด
-<strong id="totalCount">0</strong>
-</div>
-
-<div class="stat">
-รอเรียก
-<strong id="waitingCount">0</strong>
-</div>
-
-<div class="stat">
-เสร็จสิ้น
-<strong id="doneCount">0</strong>
-</div>
-
-</div>
-
-<div class="card">
-<h2>📊 รายการคิวทั้งหมด</h2>
-<div id="adminList"></div>
-</div>
-
-<div class="card">
-<h2>👥 บัญชีผู้ใช้</h2>
-<div id="usersList"></div>
-</div>
-
-<div class="card">
-<h2>⚙️ จัดการข้อมูลจำลอง</h2>
-<button id="clearBtn" class="red">
-ล้างข้อมูลคิวทั้งหมด
-</button>
-</div>
-
-</div>
-</section>
 
 </main>
 
+<!-- ======================== -->
+<!-- FOOTER -->
+<!-- ======================== -->
+
 <footer>
-MedLinkQueue © 2026 | โครงงานต้นแบบเพื่อการศึกษา
+
+  <strong>💙 MedLinkQueue</strong>
+
+  <div>
+    ระบบจองคิวโรงพยาบาลต้นแบบ
+  </div>
+
+  <div>
+    © 2026 MedLinkQueue
+    | โครงงานเพื่อการศึกษา
+  </div>
+
 </footer>
+
+<!-- ======================== -->
+<!-- GOOGLE CLOUD LINK -->
+<!-- ======================== -->
 
 <script>
 "use strict";
 
-// ====================================
-// บัญชีแพทย์ทดสอบ 1 บัญชี
-// Username: doctor
-// Password: Doctor1234
-//
-// บัญชี Admin
-// Username: admin
-// Password: Admin1234
-//
-// หมายเหตุ: รหัสผ่านในโค้ดสาธารณะ
-// ไม่ปลอดภัยสำหรับใช้งานจริง
-// ====================================
+// =====================================
+// GOOGLE APPS SCRIPT WEB APP URL
+// =====================================
 
-const UK="medlink_demo_users_v1";
-const QK="medlink_demo_bookings_v1";
-const SK="medlink_demo_session_v1";
+// ลิงก์ที่ได้จาก Deploy ของคุณ
+const CLOUD_URL =
+  "https://script.google.com/macros/s/AKfycbzirF2opuT9jKnwrLmzvrVG--qsmijjwd_kMyB_zPqTRnKOCKEMxc6jkLtOgYS_3lZe/exec";
 
-const $=id=>document.getElementById(id);
+// =====================================
+// CONNECT LINKS
+// =====================================
 
-const names={
- patient:"ผู้ป่วย",
- doctor:"แพทย์",
- admin:"ผู้ดูแลระบบ"
-};
+// ทุกปุ่มที่มี class cloud-link
+// จะเปิดระบบคิวออนไลน์เดียวกัน
 
-const statuses={
- waiting:"รอเรียกคิว",
- called:"เรียกคิวแล้ว",
- examining:"กำลังตรวจ",
- completed:"เสร็จสิ้น",
- cancelled:"ยกเลิก"
-};
+document.querySelectorAll(".cloud-link")
+  .forEach(link => {
 
-const departments=[
- "ตรวจโรคทั่วไป",
- "อายุรกรรม",
- "ศัลยกรรม",
- "กุมารเวชกรรม",
- "ทันตกรรม"
-];
+    link.href = CLOUD_URL;
 
-// ====================================
-// STORAGE
-// ====================================
+    link.target = "_blank";
 
-function read(key){
- try{
-  const v=JSON.parse(localStorage.getItem(key)||"[]");
-  return Array.isArray(v)?v:[];
- }catch{
-  return [];
- }
-}
+    link.rel = "noopener noreferrer";
 
-function write(key,value){
- localStorage.setItem(key,JSON.stringify(value));
-}
+  });
 
-function users(){
- return read(UK);
-}
-
-function bookings(){
- return read(QK);
-}
-
-function current(){
- return users().find(
-  u=>u.id===sessionStorage.getItem(SK)
- )||null;
-}
-
-function id(){
- return crypto.randomUUID
-  ?crypto.randomUUID()
-  :Date.now()+"-"+Math.random().toString(36).slice(2);
-}
-
-function today(){
- const d=new Date();
- return new Date(
-  d.getTime()-d.getTimezoneOffset()*60000
- ).toISOString().slice(0,10);
-}
-
-function safe(value){
- return String(value??"").replace(
-  /[&<>"']/g,
-  c=>({
-   "&":"&amp;",
-   "<":"&lt;",
-   ">":"&gt;",
-   '"':"&quot;",
-   "'":"&#39;"
-  })[c]
- );
-}
-
-// ====================================
-// CREATE STAFF ACCOUNTS
-// ====================================
-
-function seed(){
- const all=users();
-
- const staff=[
-  {
-   id:"demo-doctor",
-   name:"แพทย์ทดสอบ",
-   username:"doctor",
-   password:"Doctor1234",
-   role:"doctor",
-   department:"ทุกแผนก"
-  },
-  {
-   id:"demo-admin",
-   name:"ผู้ดูแลระบบ",
-   username:"admin",
-   password:"Admin1234",
-   role:"admin",
-   department:null
-  }
- ];
-
- for(const x of staff){
-  if(!all.some(u=>u.username===x.username)){
-   all.push(x);
-  }
- }
-
- write(UK,all);
-}
-
-// ====================================
-// NAVIGATION
-// ====================================
-
-function flash(text,error=false){
- $("msg").textContent=text;
- $("msg").className="msg"+(error?" error":"");
- $("msg").hidden=false;
-}
-
-function show(page){
- if(page==="dashboard"&&!current()){
-  page="login";
- }
-
- document.querySelectorAll(".page").forEach(s=>{
-  s.hidden=s.id!==page;
- });
-
- $("msg").hidden=true;
- updateNav();
-
- if(page==="dashboard"){
-  render();
- }
-
- window.scrollTo(0,0);
-}
-
-function updateNav(){
- const logged=!!current();
-
- $("navDash").hidden=!logged;
- $("navLogout").hidden=!logged;
- $("navLogin").hidden=logged;
- $("navRegister").hidden=logged;
-}
-
-// ====================================
-// LOGIN
-// ====================================
-
-function login(e){
- e.preventDefault();
-
- const name=$("loginUser").value.trim().toLowerCase();
- const pass=$("loginPass").value;
-
- const u=users().find(x=>
-  x.username===name&&x.password===pass
- );
-
- if(!u){
-  flash("Username หรือ Password ไม่ถูกต้อง",true);
-  return;
- }
-
- sessionStorage.setItem(SK,u.id);
- $("loginPass").value="";
-
- show("dashboard");
- flash("เข้าสู่ระบบสำเร็จ");
-}
-
-// ====================================
-// REGISTER
-// ====================================
-
-function register(e){
- e.preventDefault();
-
- const name=$("regName").value.trim();
- const username=$("regUser").value.trim().toLowerCase();
- const pass=$("regPass").value;
-
- if(!name||!/^[a-z0-9_]{4,24}$/.test(username)){
-  flash("ตรวจสอบชื่อและ Username ให้ถูกต้อง",true);
-  return;
- }
-
- if(pass.length<8||pass!==$("regConfirm").value){
-  flash("รหัสผ่านต้องมีอย่างน้อย 8 ตัว และตรงกัน",true);
-  return;
- }
-
- const all=users();
-
- if(all.some(u=>u.username===username)){
-  flash("Username นี้ถูกใช้แล้ว",true);
-  return;
- }
-
- const u={
-  id:id(),
-  name,
-  username,
-  password:pass,
-  role:"patient",
-  department:null
- };
-
- all.push(u);
- write(UK,all);
-
- sessionStorage.setItem(SK,u.id);
- $("registerForm").reset();
-
- show("dashboard");
- flash("สมัครสมาชิกสำเร็จ");
-}
-
-// ====================================
-// LOGOUT
-// ====================================
-
-function logout(){
- sessionStorage.removeItem(SK);
- show("home");
- flash("ออกจากระบบแล้ว");
-}
-
-// ====================================
-// BOOK QUEUE
-// ====================================
-
-function book(e){
- e.preventDefault();
-
- const u=current();
-
- if(!u||u.role!=="patient")return;
-
- const department=$("dept").value;
- const date=$("visitDate").value;
- const note=$("note").value.trim();
-
- if(!departments.includes(department)||!date||date<today()){
-  flash("กรุณาเลือกแผนกและวันที่ให้ถูกต้อง",true);
-  return;
- }
-
- const all=bookings();
-
- const number=all
-  .filter(q=>q.department===department&&q.date===date)
-  .reduce(
-   (m,q)=>Math.max(m,Number(q.queueNumber)||0),
-   0
-  )+1;
-
- all.push({
-  id:id(),
-  patientId:u.id,
-  patientName:u.name,
-  department,
-  date,
-  note,
-  queueNumber:number,
-  status:"waiting",
-  createdAt:new Date().toISOString()
- });
-
- write(QK,all);
-
- $("bookingForm").reset();
- $("visitDate").value=today();
-
- render();
- flash("จองคิวสำเร็จ เลขคิว "+number);
-}
-
-// ====================================
-// CHANGE QUEUE STATUS
-// ====================================
-
-function changeStatus(queueId,next){
-
- const u=current();
- const all=bookings();
- const q=all.find(x=>x.id===queueId);
-
- if(!u||!q)return;
-
- const patient=
-  u.role==="patient"&&q.patientId===u.id;
-
- const staff=
-  u.role==="doctor"||u.role==="admin";
-
- const transitions={
-  waiting:["called","cancelled"],
-  called:["examining","cancelled"],
-  examining:["completed"]
- };
-
- if(patient){
-  if(q.status!=="waiting"||next!=="cancelled"){
-   return;
-  }
- }else if(staff){
-  if(!(transitions[q.status]||[]).includes(next)){
-   return;
-  }
- }else{
-  return;
- }
-
- q.status=next;
- write(QK,all);
-
- render();
- flash("อัปเดตสถานะเรียบร้อย");
-}
-
-// ====================================
-// RENDER QUEUE
-// ====================================
-
-function queueHTML(list,manage){
-
- if(!list.length){
-  return '<div class="empty">ยังไม่มีรายการจองคิว</div>';
- }
-
- return list.slice().sort(
-  (a,b)=>
-   a.date.localeCompare(b.date)||
-   (a.queueNumber||0)-(b.queueNumber||0)
- ).map(q=>{
-
-  let actions="";
-
-  if(manage){
-
-   const options={
-    waiting:[
-     ["เรียกคิว","called"],
-     ["ยกเลิก","cancelled"]
-    ],
-    called:[
-     ["เริ่มตรวจ","examining"],
-     ["ยกเลิก","cancelled"]
-    ],
-    examining:[
-     ["ตรวจเสร็จ","completed"]
-    ]
-   };
-
-   actions=(options[q.status]||[])
-    .map(([label,next])=>`
-     <button
-      class="${next==="cancelled"?"red":""}"
-      data-id="${safe(q.id)}"
-      data-status="${next}">
-      ${label}
-     </button>
-    `).join("");
-
-  }else if(q.status==="waiting"){
-
-   actions=`
-    <button class="red"
-     data-id="${safe(q.id)}"
-     data-status="cancelled">
-     ยกเลิกคิว
-    </button>
-   `;
-  }
-
-  return `
-   <div class="item">
-
-    <div class="between">
-     <strong>
-      คิว ${safe(String(q.queueNumber).padStart(3,"0"))}
-     </strong>
-
-     <span class="badge">
-      ${statuses[q.status]||"ไม่ทราบสถานะ"}
-     </span>
-    </div>
-
-    <p>แผนก: ${safe(q.department)}</p>
-    <p>วันที่: ${safe(q.date)}</p>
-
-    ${manage?`
-     <p>ผู้ป่วย: ${safe(q.patientName)}</p>
-     <p>หมายเหตุ: ${safe(q.note||"-")}</p>
-    `:""}
-
-    <div class="actions">
-     ${actions}
-    </div>
-
-   </div>
-  `;
-
- }).join("");
-}
-
-// ====================================
-// DASHBOARD
-// ====================================
-
-function render(){
-
- const u=current();
-
- if(!u){
-  show("login");
-  return;
- }
-
- $("hello").textContent="สวัสดี "+u.name;
- $("usernameDisplay").textContent="Username: "+u.username;
- $("roleBadge").textContent=names[u.role]||u.role;
-
- [
-  "patientPanel",
-  "doctorPanel",
-  "adminPanel"
- ].forEach(x=>{
-  $(x).hidden=true;
- });
-
- const all=bookings();
-
- if(u.role==="patient"){
-
-  $("patientPanel").hidden=false;
-
-  $("patientList").innerHTML=queueHTML(
-   all.filter(q=>q.patientId===u.id),
-   false
-  );
-
- }else if(u.role==="doctor"){
-
-  $("doctorPanel").hidden=false;
-
-  $("doctorList").innerHTML=queueHTML(
-   all,
-   true
-  );
-
- }else if(u.role==="admin"){
-
-  $("adminPanel").hidden=false;
-
-  $("adminList").innerHTML=queueHTML(
-   all,
-   true
-  );
-
-  $("totalCount").textContent=all.length;
-
-  $("waitingCount").textContent=
-   all.filter(q=>q.status==="waiting").length;
-
-  $("doneCount").textContent=
-   all.filter(q=>q.status==="completed").length;
-
-  $("usersList").innerHTML=users().map(x=>`
-   <div class="item">
-    <strong>${safe(x.name)}</strong>
-    <p>Username: ${safe(x.username)}</p>
-    <p>บทบาท: ${names[x.role]||safe(x.role)}</p>
-   </div>
-  `).join("");
- }
-}
-
-// ====================================
-// EVENTS
-// ====================================
-
-document.addEventListener("click",e=>{
-
- const go=e.target.closest("[data-go]");
-
- if(go){
-  show(go.dataset.go);
- }
-
- const status=e.target.closest("[data-status]");
-
- if(status){
-  changeStatus(
-   status.dataset.id,
-   status.dataset.status
-  );
- }
-
-});
-
-$("loginForm").addEventListener("submit",login);
-$("registerForm").addEventListener("submit",register);
-$("bookingForm").addEventListener("submit",book);
-$("navLogout").addEventListener("click",logout);
-
-$("clearBtn").addEventListener("click",()=>{
-
- if(current()?.role!=="admin")return;
-
- if(!confirm("ล้างข้อมูลคิวจำลองทั้งหมด?")){
-  return;
- }
-
- write(QK,[]);
- render();
- flash("ล้างข้อมูลคิวแล้ว");
-
-});
-
-// อัปเดตข้อมูลเมื่อใช้หลายแท็บในเบราว์เซอร์เดียวกัน
-window.addEventListener("storage",()=>{
- if(current()&&!$("dashboard").hidden){
-  render();
- }
-});
-
-// ====================================
-// START SYSTEM
-// ====================================
-
-seed();
-
-$("visitDate").min=today();
-$("visitDate").value=today();
-
-show("home");
-
+// =====================================
+// END
+// =====================================
 </script>
 
 </body>
