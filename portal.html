@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ระบบจองคิวออนไลน์ | MedLinkQueue</title>
+<meta name="description"
+content="เข้าสู่ระบบ สมัครสมาชิก และจองคิวออนไลน์ MedLinkQueue">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+
+<body>
+
+<div id="siteHeader"></div>
+
+<main>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">หน้าหลัก</a>
+        / ระบบจองคิวออนไลน์
+      </div>
+
+      <div class="kicker">
+        ONLINE SERVICE PORTAL
+      </div>
+
+      <h1>ระบบจองคิวออนไลน์</h1>
+
+      <p>
+        สมัครสมาชิก เข้าสู่ระบบ
+        จองคิว และตรวจสอบสถานะ
+        ภายในหน้าเว็บไซต์ MedLinkQueue
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="notice">
+        <strong>ระบบทดลองเชื่อม Google Sheets</strong>
+        <p>
+          ข้อมูลบัญชีผู้ทดลองและรายการคิว
+          บันทึกผ่าน Google Apps Script
+          ลงฐานข้อมูล Google Sheets
+          ใช้ข้อมูลสมมติเท่านั้น
+        </p>
+      </div>
+
+      <div class="portal-frame">
+
+        <!-- ระบบ Apps Script ที่ฝังภายใน GitHub -->
+
+        <iframe
+          id="cloudFrame"
+          title="MedLinkQueue ระบบสมัครสมาชิกและจองคิว"
+          loading="eager"
+          referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+
+        <!-- ลิงก์สำรองเมื่อ iframe ไม่ทำงาน -->
+
+        <div class="portal-help">
+          <strong>
+            ไม่พบแบบฟอร์มหรือใช้งานไม่ได้?
+          </strong>
+
+          <p>
+            บางเบราว์เซอร์อาจจำกัด
+            การฝัง Google Apps Script
+            สามารถเปิดระบบโดยตรงได้
+            โดยข้อมูลยังบันทึกลง Google Sheets เดิม
+          </p>
+
+          <a
+            href="#"
+            data-cloud-direct
+            class="btn">
+            เปิดระบบจองคิวเต็มหน้า
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<div id="siteFooter"></div>
+
+</body>
+</html>
