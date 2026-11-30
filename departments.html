@@ -8,118 +8,101 @@
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
+<body>
 
-<body data-page="departments">
-
-<div id="site-header"></div>
+<div id="siteHeader"></div>
 
 <main>
 
   <section class="page-banner">
     <div class="container">
-
       <div class="breadcrumb">
         <a href="index.html">หน้าหลัก</a>
         / แผนกบริการ
       </div>
 
-      <div class="page-kicker">
-        SERVICE DEPARTMENTS
-      </div>
+      <div class="kicker">SERVICE DEPARTMENTS</div>
 
       <h1>แผนกบริการ</h1>
 
       <p>
-        รายชื่อแผนกที่กำหนดสำหรับ
-        การทดลองระบบจองคิว MedLinkQueue
+        รายชื่อแผนกที่รองรับในระบบจองคิวต้นแบบ
       </p>
-
     </div>
   </section>
 
   <section class="section">
     <div class="container">
 
-      <div class="section-heading">
-        <h2>รายการแผนกในระบบต้นแบบ</h2>
-        <p>
-          ผู้ทดลองสามารถเลือกแผนกเหล่านี้
-          ขณะดำเนินการจองคิวออนไลน์
-        </p>
-      </div>
+      <h2>รายการแผนกทดลอง</h2>
 
-      <div class="department-list">
+      <p class="section-intro">
+        เลือกแผนกที่ต้องการได้ในหน้าจองคิวออนไลน์
+      </p>
+
+      <div class="grid two">
 
         <div class="department">
-          <div class="department-number">01</div>
+          <b>01</b>
           <div>
             <strong>ตรวจโรคทั่วไป</strong>
-            <small>General Practice</small>
+            <div>General Practice</div>
           </div>
         </div>
 
         <div class="department">
-          <div class="department-number">02</div>
+          <b>02</b>
           <div>
             <strong>อายุรกรรม</strong>
-            <small>Internal Medicine</small>
+            <div>Internal Medicine</div>
           </div>
         </div>
 
         <div class="department">
-          <div class="department-number">03</div>
+          <b>03</b>
           <div>
             <strong>ศัลยกรรม</strong>
-            <small>Surgery</small>
+            <div>Surgery</div>
           </div>
         </div>
 
         <div class="department">
-          <div class="department-number">04</div>
+          <b>04</b>
           <div>
             <strong>กุมารเวชกรรม</strong>
-            <small>Pediatrics</small>
+            <div>Pediatrics</div>
           </div>
         </div>
 
         <div class="department">
-          <div class="department-number">05</div>
+          <b>05</b>
           <div>
             <strong>ทันตกรรม</strong>
-            <small>Dentistry</small>
+            <div>Dentistry</div>
           </div>
         </div>
 
       </div>
 
-      <div class="callout">
+      <div class="notice">
         <strong>หมายเหตุ</strong>
         <p>
-          รายชื่อแผนกนี้จัดทำขึ้น
-          เพื่อทดสอบซอฟต์แวร์เท่านั้น
-          ไม่ได้ยืนยันตารางบริการหรือการเปิดรับนัด
+          รายชื่อแผนกจัดทำเพื่อทดสอบ
+          ไม่ได้ยืนยันบริการหรือตารางตรวจ
           ของโรงพยาบาลจริง
         </p>
       </div>
 
-      <div class="button-row">
-        <a href="#" data-cloud
-           class="btn btn-primary">
-          เข้าสู่ระบบจองคิว
-        </a>
-
-        <a href="howto.html"
-           class="btn btn-outline">
-          ดูวิธีการใช้งาน
-        </a>
-      </div>
+      <a href="portal.html" class="btn">
+        เข้าสู่ระบบจองคิว
+      </a>
 
     </div>
   </section>
 
 </main>
 
-<div id="site-footer"></div>
+<div id="siteFooter"></div>
 
 </body>
 </html>
